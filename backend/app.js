@@ -4,7 +4,7 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 require('dotenv').config();
 
-const connectDB = require('./config/database');
+const connectDB = require('./src/config/database');
 
 const app = express();
 
@@ -65,22 +65,22 @@ app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
 // Import routes
-const authRoutes = require('./routes/auth');
-const userRoutes = require('./routes/users');
-const appointmentRoutes = require('./routes/appointments');
-const prescriptionRoutes = require('./routes/prescriptions');
-const prescriptionTemplateRoutes = require('./routes/prescriptionTemplates');
-const medicineRoutes = require('./routes/medicines');
-const testRoutes = require('./routes/tests');
-const insuranceRoutes = require('./routes/insurance');
-const blogRoutes = require('./routes/blogs');
-const hospitalRoutes = require('./routes/hospitals');
-const paymentRoutes = require('./routes/payments');
-const doctorEarningsRoutes = require('./routes/doctorEarnings');
-const healthRecordRoutes = require('./routes/healthRecords');
-const familyMemberRoutes = require('./routes/familyMembers');
-const fileRoutes = require('./routes/files');
-const videoRoutes = require('./routes/video');
+const authRoutes = require('./src/routes/auth');
+const userRoutes = require('./src/routes/users');
+const appointmentRoutes = require('./src/routes/appointments');
+const prescriptionRoutes = require('./src/routes/prescriptions');
+const prescriptionTemplateRoutes = require('./src/routes/prescriptionTemplates');
+const medicineRoutes = require('./src/routes/medicines');
+const testRoutes = require('./src/routes/tests');
+const insuranceRoutes = require('./src/routes/insurance');
+const blogRoutes = require('./src/routes/blogs');
+const hospitalRoutes = require('./src/routes/hospitals');
+const paymentRoutes = require('./src/routes/payments');
+const doctorEarningsRoutes = require('./src/routes/doctorEarnings');
+const healthRecordRoutes = require('./src/routes/healthRecords');
+const familyMemberRoutes = require('./src/routes/familyMembers');
+const fileRoutes = require('./src/routes/files');
+const videoRoutes = require('./src/routes/video');
 
 // Health check endpoint
 app.get('/health', (req, res) => {
