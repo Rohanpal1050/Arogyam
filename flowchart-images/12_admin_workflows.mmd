@@ -1,0 +1,36 @@
+flowchart TD
+    Start([Admin Logs In]) --> Dashboard[Admin Dashboard]
+    Dashboard --> ManageUsers[Manage Users]
+    Dashboard --> ManageOrders[Manage Orders]
+    Dashboard --> ViewAnalytics[View Analytics]
+    Dashboard --> ManageContent[Manage Content]
+    Dashboard --> SystemSettings[System Settings]
+    
+    ManageUsers --> ViewAllUsers[View All Users]
+    ViewAllUsers --> FilterUsers[Filter by Role]
+    FilterUsers --> UserActions{Action?}
+    UserActions -->|View| ViewUserDetails[View User Details]
+    UserActions -->|Edit| EditUser[Edit User]
+    UserActions -->|Deactivate| DeactivateUser[Deactivate User]
+    UserActions -->|Delete| DeleteUser[Delete User]
+    
+    ManageOrders --> ViewAllOrders[View All Orders]
+    ViewAllOrders --> OrderActions{Action?}
+    OrderActions -->|View| ViewOrderDetails[View Order Details]
+    OrderActions -->|Update Status| UpdateOrderStatus[Update Order Status]
+    OrderActions -->|Process| ProcessOrder[Process Order]
+    
+    ViewAnalytics --> RevenueAnalytics[Revenue Analytics]
+    ViewAnalytics --> UserAnalytics[User Analytics]
+    ViewAnalytics --> AppointmentAnalytics[Appointment Analytics]
+    ViewAnalytics --> MedicineAnalytics[Medicine Analytics]
+    
+    ManageContent --> ManageBlogs[Manage Blogs]
+    ManageContent --> ManageMedicines[Manage Medicines]
+    ManageContent --> ManageTests[Manage Test Packages]
+    
+    SystemSettings --> ConfigurePayment[Configure Payment Gateway]
+    SystemSettings --> ConfigureEmail[Configure Email Service]
+    SystemSettings --> ConfigureStorage[Configure File Storage]
+    
+    End([End])

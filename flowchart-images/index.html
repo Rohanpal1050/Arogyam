@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Platform - Flowchart Viewer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .flowchart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .flowchart-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .flowchart-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        .flowchart-card h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .flowchart-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+        .flowchart-card img:hover {
+            opacity: 0.9;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            overflow: auto;
+        }
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 90%;
+            max-width: 1200px;
+            margin-top: 50px;
+            animation: zoom 0.3s;
+        }
+        @keyframes zoom {
+            from {transform: scale(0)}
+            to {transform: scale(1)}
+        }
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: #bbb;
+        }
+        .toc {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .toc h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .toc ul {
+            list-style: none;
+        }
+        .toc li {
+            margin: 10px 0;
+        }
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .toc a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 Healthcare Platform - Flowchart Collection</h1>
+        
+        <div class="toc">
+            <h2>📋 Table of Contents</h2>
+            <ul>
+                <li><a href="#flowchart-0">1. System Architecture Overview</a></li>
+                <li><a href="#flowchart-1">2. Authentication Flow</a></li>
+                <li><a href="#flowchart-2">3. Patient Appointment Booking Flow</a></li>
+                <li><a href="#flowchart-3">4. Patient Medicine Ordering Flow</a></li>
+                <li><a href="#flowchart-4">5. Patient Lab Test Booking Flow</a></li>
+                <li><a href="#flowchart-5">6. Patient Hospital Admission Flow</a></li>
+                <li><a href="#flowchart-6">7. Patient Insurance Management Flow</a></li>
+                <li><a href="#flowchart-7">8. Doctor Dashboard Availability Management</a></li>
+                <li><a href="#flowchart-8">9. Doctor Prescription Management Flow</a></li>
+                <li><a href="#flowchart-9">10. Hospital Workflows</a></li>
+                <li><a href="#flowchart-10">11. Lab Assistant Workflows</a></li>
+                <li><a href="#flowchart-11">12. Admin Workflows</a></li>
+                <li><a href="#flowchart-12">13. Payment Processing Flow</a></li>
+                <li><a href="#flowchart-13">14. Database Schema Relationships</a></li>
+            </ul>
+        </div>
+
+        <div class="flowchart-grid">
+            <div class="flowchart-card" id="flowchart-0">
+                <h2>1. System Architecture Overview</h2>
+                <img src="01_system_architecture_overview.png" alt="System Architecture Overview" onclick="openModal('01_system_architecture_overview.png')">
+            </div>
+            <div class="flowchart-card" id="flowchart-1">
+                <h2>2. Authentication Flow</h2>
+                <img src="02_authentication_flow.png" alt="Authentication Flow" onclick="openModal('02_authentication_flow.png')">
+            </div>
+            <div class="flowchart-card" id="flowchart-2">
+                <h2>3. Patient Appointment Booking Flow</h2>
+                <img src="03_patient_appointment_booking_flow.png" alt="Patient Appointment Booking Flow" onclick="openModal('03_patient_appointment_booking_flow.png')">
+            </div>
+            <div class="flowchart-card" id="flowchart-3">
+                <h2>4. Patient Medicine Ordering Flow</h2>
+                <img src="04_patient_medicine_ordering_flow.png" alt="Patient Medicine Ordering Flow" onclick="openModal('04_patient_medicine_ordering_flow.png')">
+            </div>
+            <div class="flowchart-card" id="flowchart-4">
+                <h2>5. Patient Lab Test Booking Flow</h2>
+                <img src="05_patient_lab_test_booking_flow.png" alt="Patient Lab Test Booking Flow" onclick="openModal('05_patient_lab_test_booking_flow.png')">
+            </div>
+            <div class="flowchart-card" id="flowchart-5">
+                <h2>6. Patient Hospital Admission Flow</h2>
+                <img src="06_patient_hospital_admission_flow.png" alt="Patient Hospital Admission Flow" onclick="openModal('06_patient_hospital_admission_flow.png')">
+            </div>
+            <div class="flowchart-card" id="flowchart-6">
+                <h2>7. Patient Insurance Management Flow</h2>
+                <img src="07_patient_insurance_management_flow.png" alt="Patient Insurance Management Flow" onclick="openModal('07_patient_insurance_management_flow.png')">
+            </div>
+            <div class="flowchart-card" id="flowchart-7">
+                <h2>8. Doctor Dashboard Availability Management</h2>
+                <img src="08_doctor_dashboard_availability_management.png" alt="Doctor Dashboard Availability Management" onclick="openModal('08_doctor_dashboard_availability_management.png')">
+            </div>
+            <div class="flowchart-card" id="flowchart-8">
+                <h2>9. Doctor Prescription Management Flow</h2>
+                <img src="09_doctor_prescription_management_flow.png" alt="Doctor Prescription Management Flow" onclick="openModal('09_doctor_prescription_management_flow.png')">
+            </div>
+            <div class="flowchart-card" id="flowchart-9">
+                <h2>10. Hospital Workflows</h2>
+                <img src="10_hospital_workflows.png" alt="Hospital Workflows" onclick="openModal('10_hospital_workflows.png')">
+            </div>
+            <div class="flowchart-card" id="flowchart-10">
+                <h2>11. Lab Assistant Workflows</h2>
+                <img src="11_lab_assistant_workflows.png" alt="Lab Assistant Workflows" onclick="openModal('11_lab_assistant_workflows.png')">
+            </div>
+            <div class="flowchart-card" id="flowchart-11">
+                <h2>12. Admin Workflows</h2>
+                <img src="12_admin_workflows.png" alt="Admin Workflows" onclick="openModal('12_admin_workflows.png')">
+            </div>
+            <div class="flowchart-card" id="flowchart-12">
+                <h2>13. Payment Processing Flow</h2>
+                <img src="13_payment_processing_flow.png" alt="Payment Processing Flow" onclick="openModal('13_payment_processing_flow.png')">
+            </div>
+            <div class="flowchart-card" id="flowchart-13">
+                <h2>14. Database Schema Relationships</h2>
+                <img src="14_database_schema_relationships.png" alt="Database Schema Relationships" onclick="openModal('14_database_schema_relationships.png')">
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal" onclick="this.style.display='none'">
+        <span class="close" onclick="document.getElementById('modal').style.display='none'">&times;</span>
+        <img class="modal-content" id="modal-img">
+    </div>
+
+    <script>
+        function openModal(imgSrc) {
+            const modal = document.getElementById('modal');
+            const modalImg = document.getElementById('modal-img');
+            modal.style.display = 'block';
+            modalImg.src = imgSrc;
+        }
+
+        // Close modal on ESC key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                document.getElementById('modal').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

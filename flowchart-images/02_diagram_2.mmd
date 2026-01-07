@@ -1,0 +1,42 @@
+sequenceDiagram
+    participant User
+    participant Frontend
+    participant Backend
+    participant AuthMiddleware
+    participant Database
+    participant JWT
+
+    User->>Frontend: Access Protected Route
+    Frontend->>Frontend: Check Local Storage for Token
+    alt Token Exists
+        Frontend->>Backend: API Request with Bearer Token
+        Backend->>AuthMiddleware: Verify Token
+        AuthMiddleware->>JWT: Decode & Verify Token
+        alt Token Valid
+            JWT-->>AuthMiddleware: User ID
+            AuthMiddleware->>Database: Fetch User Details
+            Database-->>AuthMiddleware: User Object
+            AuthMiddleware-->>Backend: req.user attached
+            Backend-->>Frontend: Authorized Response
+            Frontend-->>User: Show Protected Content
+        else Token Invalid/Expired
+            JWT-->>AuthMiddleware: Error
+            AuthMiddleware-->>Backend: 401 Unauthorized
+            Backend-->>Frontend: Error Response
+            Frontend-->>Frontend: Clear Token
+            Frontend->>Frontend: Redirect to Login
+        end
+    else No Token
+        Frontend->>Frontend: Redirect to Login
+    end
+
+    User->>Frontend: Login/Register
+    Frontend->>Backend: POST /api/auth/login or /register
+    Backend->>Database: Validate Credentials/Create User
+    Database-->>Backend: User Data
+    Backend->>JWT: Generate Access Token
+    JWT-->>Backend: Token
+    Backend-->>Frontend: { token, user }
+    Frontend->>Frontend: Store Token in Local Storage
+    Frontend->>Frontend: Update Auth State (Zustand)
+    Frontend-->>User: Redirect to Dashboard

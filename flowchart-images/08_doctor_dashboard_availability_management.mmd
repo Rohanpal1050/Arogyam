@@ -1,0 +1,42 @@
+flowchart TD
+    Start([Doctor Logs In]) --> Dashboard[Doctor Dashboard]
+    Dashboard --> ViewAppointments[View Appointments]
+    Dashboard --> ManageAvailability[Manage Availability]
+    Dashboard --> ViewPatients[View Patient History]
+    Dashboard --> ViewEarnings[View Earnings]
+    Dashboard --> CreateBlog[Create Health Blog]
+    
+    ViewAppointments --> PendingApps[Pending Appointments]
+    PendingApps --> ReviewApp[Review Appointment Request]
+    ReviewApp --> Decision{Accept or Reject?}
+    Decision -->|Accept| ConfirmApp[Confirm Appointment]
+    Decision -->|Reject| RejectApp[Reject Appointment]
+    ConfirmApp --> NotifyPatient[Notify Patient]
+    RejectApp --> RefundPatient[Refund Advance Payment]
+    
+    ManageAvailability --> SetSlots[Set Available Time Slots]
+    SetSlots --> SelectDays[Select Days of Week]
+    SelectDays --> SetTimes[Set Time Ranges]
+    SetTimes --> SaveAvailability[Save Availability]
+    
+    ViewAppointments --> UpcomingApp[Upcoming Appointments]
+    UpcomingApp --> AppointmentTime{Appointment Time?}
+    AppointmentTime -->|Video| StartVideo[Start Video Consultation]
+    AppointmentTime -->|In-Person| MarkCompleted[Mark as Completed]
+    StartVideo --> VideoConsult[Conduct Video Consultation]
+    VideoConsult --> CreatePrescription[Create Prescription]
+    CreatePrescription --> PrescriptionForm[Fill Prescription Form]
+    PrescriptionForm --> AddMedicines[Add Medications]
+    AddMedicines --> AddTests[Add Lab Tests if Needed]
+    AddTests --> AddAdvice[Add Medical Advice]
+    AddAdvice --> SavePrescription[Save Prescription]
+    SavePrescription --> NotifyPatient[Notify Patient]
+    MarkCompleted --> CreatePrescription
+    
+    ViewEarnings --> EarningsSummary[View Earnings Summary]
+    EarningsSummary --> PaymentHistory[View Payment History]
+    
+    CreateBlog --> BlogForm[Fill Blog Form]
+    BlogForm --> AddContent[Add Content & Images]
+    AddContent --> PublishBlog[Publish Blog]
+    PublishBlog --> End([End])

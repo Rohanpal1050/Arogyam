@@ -1,0 +1,31 @@
+flowchart TD
+    Start([Patient Starts]) --> BrowseHospitals[Browse Nearby Hospitals]
+    BrowseHospitals --> FilterHospitals[Filter by Type/Department]
+    FilterHospitals --> ViewHospital[View Hospital Details]
+    ViewHospital --> CheckBeds[Check Bed Availability]
+    CheckBeds --> Available{Beds Available?}
+    Available -->|No| Waitlist[Add to Waitlist]
+    Available -->|Yes| FillDetails[Fill Admission Details]
+    Waitlist --> NotifyWhenAvailable[Notify When Available]
+    NotifyWhenAvailable --> FillDetails
+    FillDetails --> SelectDepartment[Select Department]
+    SelectDepartment --> EnterReason[Enter Admission Reason]
+    EnterReason --> UploadDocuments[Upload Medical Documents]
+    UploadDocuments --> SubmitRequest[Submit Admission Request]
+    SubmitRequest --> Payment[Pay Advance Payment]
+    Payment --> Razorpay[Razorpay]
+    Razorpay -->|Success| CreateRequest[Create Admission Request - Pending]
+    Razorpay -->|Failed| PaymentError[Payment Error]
+    PaymentError --> Payment
+    CreateRequest --> NotifyHospital[Hospital Receives Request]
+    NotifyHospital --> ReviewRequest[Hospital Reviews Request]
+    ReviewRequest --> Decision{Hospital Decision}
+    Decision -->|Approve| Approve[Approve Admission]
+    Decision -->|Reject| Reject[Reject - Refund]
+    Approve --> AllocateBed[Allocate Bed]
+    AllocateBed --> ConfirmAdmission[Admission Confirmed]
+    ConfirmAdmission --> NotifyPatient[Notify Patient]
+    NotifyPatient --> PatientArrives[Patient Arrives]
+    PatientArrives --> AdmissionComplete[Admission Complete]
+    AdmissionComplete --> End([End])
+    Reject --> End

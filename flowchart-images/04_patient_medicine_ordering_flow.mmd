@@ -1,0 +1,24 @@
+flowchart TD
+    Start([Patient Starts]) --> ViewPrescription[View Prescriptions]
+    ViewPrescription --> SelectPrescription[Select Prescription]
+    SelectPrescription --> ViewMedicines[View Prescribed Medicines]
+    ViewMedicines --> AddToCart[Add Medicines to Cart]
+    AddToCart --> BrowseStore{Want to Browse Store?}
+    BrowseStore -->|Yes| MedicineStore[Browse Medicine Store]
+    BrowseStore -->|No| CheckCart[Check Cart]
+    MedicineStore --> AddMore[Add More Items]
+    AddMore --> CheckCart
+    CheckCart --> ReviewOrder[Review Order & Address]
+    ReviewOrder --> ApplyDiscount[Apply Discounts/Coupons]
+    ApplyDiscount --> Checkout[Proceed to Checkout]
+    Checkout --> Payment[Make Payment]
+    Payment --> Razorpay[Razorpay Payment]
+    Razorpay -->|Success| CreateOrder[Create Medicine Order]
+    Razorpay -->|Failed| PaymentError[Payment Failed]
+    PaymentError --> Payment
+    CreateOrder --> NotifyPharmacy[Notify Pharmacy/Admin]
+    NotifyPharmacy --> ProcessOrder[Pharmacy Processes Order]
+    ProcessOrder --> ShipOrder[Order Shipped]
+    ShipOrder --> Delivery[Deliver to Patient]
+    Delivery --> CompleteOrder[Order Completed]
+    CompleteOrder --> End([End])

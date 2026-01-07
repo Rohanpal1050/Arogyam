@@ -1,0 +1,35 @@
+flowchart TD
+    Start([Patient Starts]) --> Browse[Browse Doctors]
+    Browse --> Filter[Filter by Specialization/Location]
+    Filter --> ViewProfile[View Doctor Profile]
+    ViewProfile --> CheckAvailability[Check Available Slots]
+    CheckAvailability --> SelectSlot[Select Date & Time]
+    SelectSlot --> EnterSymptoms[Enter Symptoms & Urgency]
+    EnterSymptoms --> ChooseType{Appointment Type?}
+    ChooseType -->|Video| VideoConsult[Video Consultation]
+    ChooseType -->|In-Person| InPerson[In-Person Visit]
+    VideoConsult --> CalculateFee[Calculate Consultation Fee]
+    InPerson --> CalculateFee
+    CalculateFee --> PayAdvance[Pay Advance Payment]
+    PayAdvance --> Razorpay[Payment Gateway]
+    Razorpay -->|Success| CreateAppointment[Create Appointment - Status: Pending]
+    Razorpay -->|Failed| PaymentFailed[Show Error]
+    PaymentFailed --> PayAdvance
+    CreateAppointment --> NotifyDoctor[Notify Doctor via Email]
+    NotifyDoctor --> WaitConfirmation[Wait for Doctor Confirmation]
+    WaitConfirmation --> DoctorAction{Doctor Action}
+    DoctorAction -->|Confirm| Confirmed[Appointment Confirmed]
+    DoctorAction -->|Reject| Rejected[Appointment Rejected - Refund]
+    Confirmed --> Reminder[Send Reminder 24h Before]
+    Reminder --> AppointmentTime{Appointment Time}
+    AppointmentTime -->|Video| JoinVideo[Join Video Call]
+    AppointmentTime -->|In-Person| VisitClinic[Visit Clinic]
+    JoinVideo --> Consult[Consultation Happens]
+    VisitClinic --> Consult
+    Consult --> Prescription[Doctor Creates Prescription]
+    Prescription --> PayRemaining[Pay Remaining Amount]
+    PayRemaining --> Razorpay2[Payment Gateway]
+    Razorpay2 --> Complete[Appointment Completed]
+    Complete --> Feedback[Patient Provides Feedback]
+    Feedback --> End([End])
+    Rejected --> End

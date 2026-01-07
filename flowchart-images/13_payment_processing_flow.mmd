@@ -1,0 +1,37 @@
+sequenceDiagram
+    participant User
+    participant Frontend
+    participant Backend
+    participant Razorpay
+    participant Database
+
+    User->>Frontend: Initiate Payment
+    Frontend->>Backend: POST /api/payments/create-order
+    Backend->>Database: Create Payment Record (pending)
+    Database-->>Backend: Payment ID
+    Backend->>Razorpay: Create Order
+    Razorpay-->>Backend: Order ID & Amount
+    Backend-->>Frontend: { orderId, amount, key }
+    Frontend->>Razorpay: Initialize Payment Widget
+    Razorpay->>User: Show Payment Form
+    User->>Razorpay: Enter Payment Details
+    Razorpay->>Razorpay: Process Payment
+    alt Payment Success
+        Razorpay->>Backend: Webhook: payment.success
+        Razorpay-->>Frontend: Payment Success
+        Frontend->>Backend: POST /api/payments/verify
+        Backend->>Razorpay: Verify Signature
+        Razorpay-->>Backend: Verified
+        Backend->>Database: Update Payment Status (paid)
+        Backend->>Database: Update Resource Status
+        Database-->>Backend: Updated
+        Backend-->>Frontend: Success Response
+        Frontend-->>User: Show Success Message
+    else Payment Failed
+        Razorpay->>Backend: Webhook: payment.failed
+        Razorpay-->>Frontend: Payment Failed
+        Frontend->>Backend: POST /api/payments/failure
+        Backend->>Database: Update Payment Status (failed)
+        Backend-->>Frontend: Failure Response
+        Frontend-->>User: Show Error Message
+    end

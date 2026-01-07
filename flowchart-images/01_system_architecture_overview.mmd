@@ -1,0 +1,35 @@
+graph TB
+    subgraph "Client Layer"
+        Browser[Web Browser]
+        ReactApp[React Frontend<br/>TypeScript + Tailwind CSS]
+    end
+    
+    subgraph "Backend Layer"
+        ExpressAPI[Express.js API Server<br/>Port 5000]
+        Middleware[Middleware Layer<br/>Auth, Validation, Rate Limiting]
+        Controllers[Controllers Layer]
+        Services[Services Layer]
+    end
+    
+    subgraph "External Services"
+        MongoDB[(MongoDB Database)]
+        Cloudinary[Cloudinary<br/>File Storage]
+        Razorpay[Razorpay<br/>Payment Gateway]
+        Agora[Agora.io<br/>Video Calls]
+        EmailService[Nodemailer<br/>Email Notifications]
+    end
+    
+    Browser --> ReactApp
+    ReactApp -->|HTTP/HTTPS API Calls| ExpressAPI
+    ExpressAPI --> Middleware
+    Middleware --> Controllers
+    Controllers --> Services
+    Services --> MongoDB
+    Services --> Cloudinary
+    Services --> Razorpay
+    Services --> Agora
+    Services --> EmailService
+    
+    style ExpressAPI fill:#4CAF50
+    style MongoDB fill:#13AA52
+    style ReactApp fill:#61DAFB

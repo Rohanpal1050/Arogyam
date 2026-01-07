@@ -1,0 +1,31 @@
+flowchart TD
+    Start([Lab Assistant Logs In]) --> Dashboard[Lab Assistant Dashboard]
+    Dashboard --> ViewBookings[View Test Bookings]
+    Dashboard --> ManagePackages[Manage Test Packages]
+    Dashboard --> UploadReports[Upload Test Reports]
+    Dashboard --> ViewStatistics[View Statistics]
+    
+    ViewBookings --> PendingBookings[Pending Bookings]
+    PendingBookings --> ReviewBooking[Review Booking Details]
+    ReviewBooking --> ConfirmSlot[Confirm or Reschedule Slot]
+    ConfirmSlot --> NotifyPatient[Notify Patient]
+    NotifyPatient --> TestDate{Test Date}
+    TestDate --> CollectSample[Collect Sample]
+    CollectSample --> ProcessTest[Process Test in Lab]
+    ProcessTest --> GenerateReport[Generate Test Report]
+    GenerateReport --> UploadReports
+    UploadReports --> FillReport[Fill Report Data]
+    FillReport --> UploadFile[Upload Report File]
+    UploadFile --> SaveReport[Save Report]
+    SaveReport --> NotifyPatient[Notify Patient]
+    
+    ManagePackages --> CreatePackage[Create Test Package]
+    CreatePackage --> SetPrice[Set Price]
+    SetPrice --> SetDescription[Set Description]
+    SetDescription --> SavePackage[Save Package]
+    
+    ViewStatistics --> TotalBookings[Total Bookings]
+    ViewStatistics --> CompletedTests[Completed Tests]
+    ViewStatistics --> Revenue[Revenue]
+    
+    End([End])

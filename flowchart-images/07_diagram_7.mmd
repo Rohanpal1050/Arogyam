@@ -1,0 +1,29 @@
+flowchart TD
+    Start([Patient Starts]) --> BrowsePlans[Browse Insurance Plans]
+    BrowsePlans --> ComparePlans[Compare Plans & Coverage]
+    ComparePlans --> SelectPlan[Select Insurance Plan]
+    SelectPlan --> FillDetails[Fill Personal Details]
+    FillDetails --> AddBeneficiaries[Add Beneficiaries Optional]
+    AddBeneficiaries --> CalculatePremium[Calculate Premium]
+    CalculatePremium --> Payment[Pay Premium]
+    Payment --> Razorpay[Razorpay]
+    Razorpay -->|Success| ActivatePolicy[Activate Policy]
+    Razorpay -->|Failed| PaymentError[Payment Error]
+    PaymentError --> Payment
+    ActivatePolicy --> PolicyActive[Policy Active]
+    PolicyActive --> ManagePolicy[Manage Policy]
+    ManagePolicy --> ViewCoverage[View Coverage]
+    ManagePolicy --> FileClaim[File Insurance Claim]
+    ViewCoverage --> CheckEligibility[Check Service Eligibility]
+    FileClaim --> FillClaimForm[Fill Claim Form]
+    FillClaimForm --> UploadDocuments[Upload Medical Documents]
+    UploadDocuments --> SubmitClaim[Submit Claim]
+    SubmitClaim --> ClaimPending[Claim Status: Pending]
+    ClaimPending --> AdminReview[Admin Reviews Claim]
+    AdminReview --> ClaimDecision{Claim Decision}
+    ClaimDecision -->|Approve| ApproveClaim[Claim Approved]
+    ClaimDecision -->|Reject| RejectClaim[Claim Rejected]
+    ApproveClaim --> ProcessPayment[Process Reimbursement]
+    ProcessPayment --> ClaimComplete[Claim Completed]
+    RejectClaim --> ClaimComplete
+    ClaimComplete --> End([End])

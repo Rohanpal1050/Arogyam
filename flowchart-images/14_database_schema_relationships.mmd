@@ -1,0 +1,103 @@
+erDiagram
+    User ||--o{ Appointment : "patient"
+    User ||--o{ Appointment : "doctor"
+    User ||--o{ Prescription : "patient"
+    User ||--o{ Prescription : "doctor"
+    User ||--o{ MedicineOrder : "patient"
+    User ||--o{ HealthRecord : "patient"
+    User ||--o{ FamilyMember : "patient"
+    User ||--o{ Blog : "author"
+    User ||--o{ Insurance : "policies"
+    
+    Appointment ||--o| Prescription : "has"
+    Appointment ||--o{ Payment : "has"
+    
+    Prescription ||--o{ Medicine : "contains"
+    Prescription ||--o{ TestPackage : "recommends"
+    
+    MedicineOrder ||--o{ Medicine : "contains"
+    MedicineOrder ||--o{ Payment : "has"
+    
+    TestPackage ||--o{ TestBooking : "booked_as"
+    TestBooking ||--o| User : "patient"
+    
+    Hospital ||--o{ HospitalBooking : "has"
+    HospitalBooking ||--o| User : "patient"
+    
+    Insurance ||--o{ InsuranceClaim : "has"
+    InsuranceClaim ||--o| User : "claimant"
+    
+    User {
+        ObjectId _id PK
+        string firstName
+        string lastName
+        string email UK
+        string password
+        string phone UK
+        string role
+        object address
+        string specialization
+        object availability
+    }
+    
+    Appointment {
+        ObjectId _id PK
+        ObjectId patient FK
+        ObjectId doctor FK
+        date appointmentDate
+        object timeSlot
+        string status
+        string consultationType
+        object payment
+        ObjectId prescription FK
+    }
+    
+    Prescription {
+        ObjectId _id PK
+        ObjectId appointment FK
+        ObjectId patient FK
+        ObjectId doctor FK
+        string diagnosis
+        array medications
+        array labTests
+        string advice
+    }
+    
+    Medicine {
+        ObjectId _id PK
+        string name
+        string category
+        number price
+        number stock
+    }
+    
+    MedicineOrder {
+        ObjectId _id PK
+        ObjectId patient FK
+        array items
+        object shippingAddress
+        string status
+        object payment
+    }
+    
+    TestPackage {
+        ObjectId _id PK
+        string name
+        string category
+        number price
+    }
+    
+    Hospital {
+        ObjectId _id PK
+        string name
+        string type
+        number totalBeds
+        number availableBeds
+    }
+    
+    Insurance {
+        ObjectId _id PK
+        string planName
+        number premium
+        object coverage
+    }

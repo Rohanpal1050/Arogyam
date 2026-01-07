@@ -1,0 +1,29 @@
+flowchart TD
+    Start([Patient Starts]) --> BrowseTests[Browse Test Packages]
+    BrowseTests --> FilterTests[Filter by Category/Price]
+    FilterTests --> SelectTest[Select Test Package]
+    SelectTest --> ChooseType{Test Type?}
+    ChooseType -->|Home Visit| HomeVisit[Schedule Home Visit]
+    ChooseType -->|Lab Visit| LabVisit[Select Lab Location]
+    HomeVisit --> EnterAddress[Enter Address & Preferred Time]
+    LabVisit --> SelectSlot[Select Lab Slot]
+    EnterAddress --> BookTest[Book Test]
+    SelectSlot --> BookTest
+    BookTest --> Payment[Make Payment]
+    Payment --> Razorpay[Razorpay]
+    Razorpay -->|Success| CreateBooking[Create Test Booking - Pending]
+    Razorpay -->|Failed| Retry[Retry Payment]
+    Retry --> Payment
+    CreateBooking --> NotifyLab[Notify Lab Assistant]
+    NotifyLab --> ConfirmSlot[Lab Confirms Slot]
+    ConfirmSlot --> Reminder[Send Reminder]
+    Reminder --> TestDate{Test Date}
+    TestDate -->|Home Visit| LabVisits[Lab Assistant Visits Home]
+    TestDate -->|Lab Visit| PatientVisits[Patient Visits Lab]
+    LabVisits --> CollectSample[Sample Collection]
+    PatientVisits --> CollectSample
+    CollectSample --> ProcessTest[Process Test in Lab]
+    ProcessTest --> UploadReport[Upload Test Report]
+    UploadReport --> NotifyPatient[Notify Patient]
+    NotifyPatient --> ViewReport[Patient Views Report]
+    ViewReport --> End([End])

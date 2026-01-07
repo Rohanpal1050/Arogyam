@@ -1,0 +1,30 @@
+flowchart TD
+    Start([Hospital Admin Logs In]) --> Dashboard[Hospital Dashboard]
+    Dashboard --> ViewBookings[View Admission Requests]
+    Dashboard --> ManageBeds[Manage Bed Availability]
+    Dashboard --> ViewStatistics[View Statistics]
+    Dashboard --> UpdateProfile[Update Hospital Profile]
+    
+    ViewBookings --> PendingRequests[Pending Requests]
+    PendingRequests --> ReviewRequest[Review Request Details]
+    ReviewRequest --> CheckDocuments[Check Medical Documents]
+    CheckDocuments --> CheckAvailability[Check Bed Availability]
+    CheckAvailability --> Decision{Approve or Reject?}
+    Decision -->|Approve| AllocateBed[Allocate Bed]
+    Decision -->|Reject| RejectRequest[Reject Request]
+    AllocateBed --> UpdateBedCount[Update Available Beds]
+    UpdateBedCount --> ConfirmAdmission[Confirm Admission]
+    ConfirmAdmission --> NotifyPatient[Notify Patient]
+    RejectRequest --> RefundPayment[Refund Payment]
+    RefundPayment --> NotifyPatient
+    
+    ManageBeds --> ViewBeds[View Bed Status]
+    ViewBeds --> UpdateBeds[Update Bed Count]
+    UpdateBeds --> SetDepartments[Set Department Beds]
+    SetDepartments --> SaveChanges[Save Changes]
+    
+    ViewStatistics --> Revenue[View Revenue]
+    ViewStatistics --> Occupancy[View Occupancy Rate]
+    ViewStatistics --> Admissions[View Admission History]
+    
+    End([End])

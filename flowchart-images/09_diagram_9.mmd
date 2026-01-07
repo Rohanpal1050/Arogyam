@@ -1,0 +1,23 @@
+flowchart TD
+    Start([Doctor Starts]) --> CreatePrescription[Create Prescription]
+    CreatePrescription --> UseTemplate{Use Template?}
+    UseTemplate -->|Yes| SelectTemplate[Select Prescription Template]
+    UseTemplate -->|No| ManualEntry[Manual Entry]
+    SelectTemplate --> LoadTemplate[Load Template Data]
+    LoadTemplate --> EditTemplate[Edit if Needed]
+    EditTemplate --> FillDetails[Fill Patient Details]
+    ManualEntry --> FillDetails
+    FillDetails --> AddDiagnosis[Add Diagnosis]
+    AddDiagnosis --> AddMedications[Add Medications with Dosage]
+    AddMedications --> AddLabTests[Add Lab Tests Optional]
+    AddLabTests --> AddAdvice[Add Medical Advice]
+    AddAdvice --> SetFollowUp{Follow-up Required?}
+    SetFollowUp -->|Yes| SetFollowUpDate[Set Follow-up Date]
+    SetFollowUp -->|No| ValidatePrescription[Validate Prescription]
+    SetFollowUpDate --> ValidatePrescription
+    ValidatePrescription --> SavePrescription[Save Prescription]
+    SavePrescription --> GeneratePDF[Generate PDF]
+    GeneratePDF --> UploadToCloudinary[Upload to Cloudinary]
+    UploadToCloudinary --> LinkToAppointment[Link to Appointment]
+    LinkToAppointment --> NotifyPatient[Notify Patient]
+    NotifyPatient --> End([End])
